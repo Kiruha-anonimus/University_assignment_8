@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёт: Задание 8 - Очередь в поликлинику | u82360</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ffffff;
+            font-family: 'Courier New', 'Segoe UI', monospace;
+            padding: 40px 20px;
+            color: #1e1e1e;
+        }
+
+        .report-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border: 2px solid #000;
+            box-shadow: 12px 12px 0 rgba(0,0,0,0.05);
+        }
+
+        .report-header {
+            border-bottom: 3px solid #000;
+            padding: 30px;
+            background: #fafafa;
+        }
+
+        .report-header h1 {
+            font-size: 28px;
+            letter-spacing: -1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .report-header p {
+            margin-top: 12px;
+            color: #333;
+            font-size: 16px;
+            border-left: 4px solid #000;
+            padding-left: 16px;
+        }
+
+        .login-badge {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 6px 14px;
+            font-family: monospace;
+            font-size: 18px;
+            margin-top: 16px;
+            letter-spacing: 1px;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #444;
+            color: #fff;
+            padding: 4px 12px;
+            font-size: 14px;
+            margin-left: 12px;
+            font-family: monospace;
+        }
+
+        .steps-list {
+            padding: 20px 30px 40px;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .step-number {
+            font-size: 22px;
+            font-weight: 800;
+            background: #000;
+            color: #fff;
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            text-align: center;
+            line-height: 48px;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+
+        .step-desc {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            background: #f4f4f4;
+            padding: 12px 16px;
+            border-left: 6px solid #000;
+        }
+
+        .screenshot-box {
+            margin: 16px 0 8px;
+            background: #fefefe;
+            border: 1px solid #aaa;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .screenshot-box img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            background: #fff;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.05);
+        }
+
+        .file-name {
+            margin-top: 12px;
+            font-family: monospace;
+            font-size: 14px;
+            background: #eaeaea;
+            display: inline-block;
+            padding: 4px 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .step-comment {
+            margin-top: 12px;
+            font-style: normal;
+            color: #2c2c2c;
+            font-size: 15px;
+            background: #fffae6;
+            padding: 8px 12px;
+            border-left: 3px solid #000;
+        }
+
+        .code-block {
+            background: #f4f4f4;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 13px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            overflow-x: auto;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            border-top: 2px solid #000;
+            padding: 24px 30px;
+            background: #faf9f8;
+            font-size: 14px;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .table-list {
+            background: #f4f4f4;
+            padding: 12px;
+            margin-top: 8px;
+            font-family: monospace;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<div class="report-container">
+    <div class="report-header">
+        <h1>ОТЧЁТ ПО ЗАДАНИЮ 8</h1>
+        <p>Финальный проект: Система очереди в поликлинику<br>
+        Запись к терапевту, офтальмологу и дерматологу. Автоматический номер очереди, личный кабинет, админ-панель.</p>
+        <div class="login-badge">Работу выполнил: Копылов Кирилл</div>
+    </div>
+
+    <div class="steps-list">
+
+        <!-- 1 -->
+        <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-desc">Подключение к серверу через SSH (PuTTY)</div>
+            <div class="screenshot-box">
+                <img src="1.png" alt="скриншот 1 - вход по ssh">
+                <div class="file-name">1.png</div>
+            </div>
+            <div class="step-comment">✓ Вход под пользователем u82360, подготовка к созданию папки zadanie8 и файлов проекта.</div>
+        </div>
+
+        <!-- 2 -->
+        <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-desc">Создание таблиц в базе данных</div>
+            <div class="screenshot-box">
+                <img src="2.png" alt="скриншот 2 - создание таблиц">
+                <div class="file-name">2.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Создано 4 таблицы:</strong>
+                <div class="table-list">
+                    • <strong>users</strong> — пользователи (id, login, password_hash, full_name, phone, email, birth_date, gender)<br>
+                    • <strong>doctors</strong> — врачи (id, name, specialty, cabinet) — добавлены терапевт, офтальмолог, дерматолог<br>
+                    • <strong>appointments</strong> — записи/очередь (id, user_id, doctor_id, appointment_date, appointment_time, queue_number, status, complaints)<br>
+                    • <strong>Программирование:</strong> связь один-ко-многим между users и appointments, doctors и appointments
+                </div>
+                <strong>Зачем:</strong> Для хранения данных о пациентах, врачах и записях. Таблица appointments содержит номер очереди, который вычисляется автоматически.
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-desc">Создание register.php</div>
+            <div class="screenshot-box">
+                <img src="4.png" alt="скриншот 3 - register.php">
+                <div class="file-name">3.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Что делает register.php:</strong><br>
+                • Отображает форму регистрации/записи к врачу<br>
+                • Показывает список врачей с возможностью выбора<br>
+                • Если пользователь авторизован — подставляет его данные<br>
+                • Если не авторизован — показывает поля регистрации<br>
+                • Отображает активную запись пользователя (если есть)<br>
+                <strong>Зачем:</strong> Единая точка входа для новых пациентов и авторизованных пользователей.
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-desc">Создание create_appointment.php</div>
+            <div class="screenshot-box">
+                <img src="5.png" alt="скриншот 4 - create_appointment.php">
+                <div class="file-name">4.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Что делает create_appointment.php:</strong><br>
+                • Обрабатывает отправку формы из register.php<br>
+                • Если пользователь не авторизован — регистрирует нового пользователя (генерирует логин/пароль)<br>
+                • Автоматически вычисляет номер в очереди для выбранного врача, даты и времени<br>
+                • Сохраняет запись в таблицу appointments<br>
+                • При успехе — показывает логин/пароль (для новых пациентов)<br>
+                <strong>Зачем:</strong> Создание записи к врачу с автоматическим присвоением номера в очереди.
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="step-item">
+            <div class="step-number">5</div>
+            <div class="step-desc">Создание login.php</div>
+            <div class="screenshot-box">
+                <img src="6.png" alt="скриншот 5 - login.php">
+                <div class="file-name">5.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Что делает login.php:</strong><br>
+                • Отображает форму входа (логин + пароль)<br>
+                • При отправке передаёт данные в auth.php<br>
+                • Показывает сообщение об ошибке при неверном вводе<br>
+                <strong>Зачем:</strong> Авторизация существующих пациентов для просмотра и управления своими записями.
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="step-item">
+            <div class="step-number">6</div>
+            <div class="step-desc">Создание auth.php</div>
+            <div class="screenshot-box">
+                <img src="7.png" alt="скриншот 6 - auth.php">
+                <div class="file-name">6.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Что делает auth.php:</strong><br>
+                • Принимает POST-запрос с логином и паролем<br>
+                • Ищет пользователя в таблице users по логину<br>
+                • Проверяет пароль через password_verify()<br>
+                • При успехе — устанавливает сессию (user_id)<br>
+                • Перенаправляет на register.php<br>
+                <strong>Зачем:</strong> Аутентификация пользователя без хранения пароля в открытом виде.
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="step-item">
+            <div class="step-number">7</div>
+            <div class="step-desc">Создание logout.php</div>
+            <div class="screenshot-box">
+                <img src="8.png" alt="скриншот 7 - logout.php">
+                <div class="file-name">7.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Что делает logout.php:</strong><br>
+                • Запускает session_start()<br>
+                • Выполняет session_destroy() — уничтожает все данные сессии<br>
+                • Перенаправляет на register.php<br>
+                <strong>Зачем:</strong> Безопасное завершение сессии пользователя.
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="step-item">
+            <div class="step-number">8</div>
+            <div class="step-desc">Создание cancel_appointment.php</div>
+            <div class="screenshot-box">
+                <img src="9.png" alt="скриншот 8 - cancel_appointment.php">
+                <div class="file-name">8.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Что делает cancel_appointment.php:</strong><br>
+                • Принимает id записи через GET-параметр<br>
+                • Проверяет, что пользователь авторизован<br>
+                • Обновляет статус записи на 'cancelled'<br>
+                • Перенаправляет обратно на register.php<br>
+                <strong>Зачем:</strong> Позволяет пациенту отменить свою запись, освобождая место в очереди.
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="step-item">
+            <div class="step-number">9</div>
+            <div class="step-desc">Создание админ-панели (admin.php)</div>
+            <div class="screenshot-box">
+                <img src="10.png" alt="скриншот 9 - admin.php">
+                <div class="file-name">9.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Что делает admin.php:</strong><br>
+                • HTTP-авторизация (логин admin, пароль из .htpasswd)<br>
+                • Показывает все записи с информацией о пациентах и врачах<br>
+                • Статистика по врачам (количество ожидающих)<br>
+                • Возможность отметить приём как «Принят»<br>
+                • Возможность удалить запись<br>
+                <strong>Зачем:</strong> Управление очередью со стороны администратора поликлиники.
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="step-item">
+            <div class="step-number">10</div>
+            <div class="step-desc">Создание файла .htaccess</div>
+            <div class="screenshot-box">
+                <img src="11.png" alt="скриншот 10 - .htaccess">
+                <div class="file-name">10.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Что делает .htaccess:</strong><br>
+                <div class="code-block">
+                    AuthType Basic<br>
+                    AuthName "Admin Panel"<br>
+                    AuthUserFile /home/u82360/www/zadanie8/admin/.htpasswd<br>
+                    Require valid-user
+                </div>
+                <strong>Зачем:</strong> Защита админ-панели HTTP-авторизацией. Apache запрашивает логин и пароль при доступе к папке admin.
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="step-item">
+            <div class="step-number">11</div>
+            <div class="step-desc">Установка прав на файлы</div>
+            <div class="screenshot-box">
+                <img src="12.png" alt="скриншот 11 - права">
+                <div class="file-name">11.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Права доступа:</strong>
+                <div class="code-block">
+                    chmod 644 *.php       # обычные PHP-файлы (чтение для всех)<br>
+                    chmod 755 admin       # папка admin (доступ на выполнение)<br>
+                    chmod 644 admin/*.php admin/.htaccess  # файлы в admin<br>
+                    chmod 600 admin/.htpasswd              # только чтение для владельца (пароль)
+                </div>
+                <strong>Зачем:</strong> Обеспечение безопасности: .htpasswd с паролем недоступен для чтения из браузера.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+        ⚡ Отчёт по заданию 8 (финальный проект)<br>
+        Реализовано: запись к терапевту, офтальмологу, дерматологу; автоматический номер очереди;<br>
+        регистрация с генерацией логина/пароля; авторизация через сессии; админ-панель с управлением записями.
+    </div>
+</div>
+</body>
+</html>
